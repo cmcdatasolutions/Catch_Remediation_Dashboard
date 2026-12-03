@@ -723,7 +723,9 @@
 .eob-root .eob-tile .s { font-size:12px; color:var(--e-ink2); margin-top:2px; }
 .eob-root .eob-tile.alert .v { color:var(--e-bad); }
 .eob-root .eob-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
-.eob-root .eob-bar input[type=search] { flex:1; min-width:240px; }
+.eob-root .eob-bar input[type=search] { flex:1; min-width:170px; }
+.eob-root .eob-bar select { max-width:170px; }
+.eob-root .eob-bar .eob-sync { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .eob-root select, .eob-root input[type=search], .eob-root textarea { font:inherit; font-size:13px; color:var(--e-ink); background:#fff;
   border:1px solid #CBD5E1; border-radius:8px; padding:8px 10px; }
 .eob-root select:focus, .eob-root input:focus, .eob-root textarea:focus { outline:2px solid #93c5fd; outline-offset:1px; }
@@ -749,6 +751,11 @@
 .eob-root .eob-t tbody tr.row.open td { background:#EEF4FB; }
 .eob-root .eob-t tfoot td { font-weight:700; background:#F6F8FA; border-top:2px solid var(--e-line); }
 .eob-root .eob-t .who { font-weight:600; white-space:nowrap; }
+.eob-root .eob-cb { width:15px; height:15px; margin:0 4px 0 0; vertical-align:-2px; cursor:pointer; accent-color:#1F4E79; }
+.eob-root .eob-t tbody tr.row.sel td { background:#FFF7E6; }
+.eob-root .eob-btn.danger:not(:disabled) { background:#B42318; border-color:#B42318; color:#fff; }
+.eob-root .eob-btn.danger:hover:not(:disabled) { background:#8F1C13; }
+.eob-root .eob-toggle { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; color:var(--e-ink2); cursor:pointer; white-space:nowrap; }
 .eob-root .eob-t .flags { margin-top:5px; max-width:230px; }
 .eob-root .eob-t td.payer { max-width:210px; }
 .eob-root .eob-t td.procs { max-width:120px; }
@@ -1750,7 +1757,7 @@
     </div>
 
     <div class="eob-bar">
-      <input type="search" id="eobSearch" placeholder="Search patient, claim #, EFT #, code…" oninput="eobRender()">
+      <input type="search" id="eobSearch" placeholder="Search…" title="Search patient, member ID, claim #, check/EFT #, procedure or notes" oninput="eobRender()">
       <select id="eobPayer" onchange="eobRender()"><option value="All">All payers</option></select>
       <select id="eobStatus" onchange="eobRender()"><option value="All">All statuses</option></select>
       <select id="eobFlag" onchange="eobRender()">
@@ -1759,9 +1766,11 @@
       </select>
       <div class="eob-spacer"></div>
       <span class="eob-sync" id="eobSync">Not loaded</span>
+      <button class="eob-btn danger" type="button" id="eobDelBtn" onclick="eobDeleteSelected()" disabled>🗑 Delete selected</button>
+      <label class="eob-toggle"><input type="checkbox" id="eobShowDel" onchange="eobToggleDeleted(this.checked)"> Show deleted <span id="eobDelCount"></span></label>
       <button class="eob-btn" type="button" onclick="eobReload()">↻ Reload</button>
-      <button class="eob-btn" type="button" onclick="eobExport('claims')">⭳ Claims CSV</button>
-      <button class="eob-btn" type="button" onclick="eobExport('lines')">⭳ Lines CSV</button>
+      <button class="eob-btn" type="button" onclick="eobExport('claims')" title="Download the claims shown as CSV">⭳ Claims</button>
+      <button class="eob-btn" type="button" onclick="eobExport('lines')" title="Download the service lines shown as CSV">⭳ Lines</button>
     </div>
 
     <div class="eob-wrap"><table class="eob-t">
@@ -1778,7 +1787,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 <script>
-const BUILD_VERSION = '2026.12.02-eob';
+const BUILD_VERSION = '2026.12.02-eob-delete';
 console.log('CATCH Dashboard build:', BUILD_VERSION);
 
 // ══ CONSTANTS ════════════════════════════════════════════════════════════════
@@ -4133,6 +4142,12 @@ let eobLoaded = false, eobLoading = false, eobBusy = false, eobOpen = new Set(),
 const eobMoney = n => (n == null || isNaN(n)) ? '' : '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const eobDate = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return `${m}/${dd}/${y}`; };
 const eobRec = id => Object.assign({ status: 'New', notes: '' }, eobTrack.claims[id] || {});
+let eobSelected = new Set(), eobShowDeleted = false;
+const eobIsDeleted = c => !!eobRec(c.id).deleted;
+// other files holding the same claim that have not been deleted
+const eobDupOf = c => eobClaims.filter(x => x.claim_id === c.claim_id && x.id !== c.id && !eobIsDeleted(x)).map(x => x.source_file).join(', ');
+// count a claim that appears in two files once
+const eobUnique = arr => { const seen = new Set(); return arr.filter(c => !seen.has(c.claim_id) && seen.add(c.claim_id)); };
 
 function eobSetSync(kind, text, connect) {
   const el = document.getElementById('eobSync'); if (!el) return;
@@ -4233,21 +4248,22 @@ async function eobOpenPdf(id) {
 // ── flags & filtering ───────────────────────────────────────────────────────
 function eobFlags(c) {
   const f = [];
-  if (c.duplicate_of) f.push({ cls: 'dup', key: 'dup', label: 'Duplicate file', tip: 'Same claim also in: ' + c.duplicate_of });
+  if (eobDupOf(c)) f.push({ cls: 'dup', key: 'dup', label: 'Duplicate file', tip: 'Same claim also in: ' + eobDupOf(c) });
   if (c.denied_lines) f.push({ cls: 'den', key: 'den', label: c.denied_lines + ' denied line' + (c.denied_lines > 1 ? 's' : ''), tip: 'A billed line was paid $0' });
   if (c.claim_patient_resp > 0) f.push({ cls: 'pt', key: 'pt', label: 'Patient owes ' + eobMoney(c.claim_patient_resp), tip: 'Patient responsibility (coinsurance / deductible / copay)' });
   (c.remarks || []).forEach(r => f.push({ cls: r === 'N782' ? 'qmb' : 'other', key: r, label: r === 'N782' ? 'QMB / Medicaid' : r, tip: r + ': ' + (EOB_REMARKS[r] || 'Remark code') }));
   return f;
 }
-const eobNeedsAttention = c => { const s = eobRec(c.id).status; return s !== 'Closed' && (s === 'Follow-up' || !!c.duplicate_of || c.denied_lines > 0); };
+const eobNeedsAttention = c => { if (eobIsDeleted(c)) return false; const s = eobRec(c.id).status; return s !== 'Closed' && (s === 'Follow-up' || !!eobDupOf(c) || c.denied_lines > 0); };
 function eobFiltered() {
   const q = (document.getElementById('eobSearch').value || '').trim().toLowerCase();
   const payer = document.getElementById('eobPayer').value, st = document.getElementById('eobStatus').value, fl = document.getElementById('eobFlag').value;
   let rows = eobClaims.filter(c => {
+    if (eobIsDeleted(c) !== eobShowDeleted) return false;
     if (payer !== 'All' && c.payer !== payer) return false;
     if (st !== 'All' && eobRec(c.id).status !== st) return false;
     if (fl === 'flag' && !eobNeedsAttention(c)) return false;
-    if (fl === 'dup' && !c.duplicate_of) return false;
+    if (fl === 'dup' && !eobDupOf(c)) return false;
     if (fl === 'den' && !c.denied_lines) return false;
     if (fl === 'pt' && !(c.claim_patient_resp > 0)) return false;
     if (!q) return true;
@@ -4267,6 +4283,33 @@ function eobFillFilters() {
   if (s.options.length === 1) s.innerHTML += EOB_STATUSES.map(x => `<option>${x}</option>`).join('');
 }
 function eobSortBy(key) { eobSort = { key, dir: eobSort.key === key ? -eobSort.dir : (['member_name', 'payer', 'status'].includes(key) ? 1 : -1) }; eobRender(); }
+function eobSelect(id, on) { on ? eobSelected.add(id) : eobSelected.delete(id); eobRender(); }
+function eobSelectAll(on) { eobFiltered().forEach(c => on ? eobSelected.add(c.id) : eobSelected.delete(c.id)); eobRender(); }
+function eobUpdateDelBtn() {
+  const b = document.getElementById('eobDelBtn'); if (!b) return;
+  const n = eobSelected.size;
+  b.disabled = !n || eobBusy || !eobLoaded;
+  b.textContent = (eobShowDeleted ? '↺ Restore selected' : '🗑 Delete selected') + (n ? ` (${n})` : '');
+  b.classList.toggle('danger', !eobShowDeleted);
+  const nDel = eobClaims.filter(eobIsDeleted).length, dc = document.getElementById('eobDelCount');
+  if (dc) dc.textContent = nDel ? `(${nDel})` : '';
+}
+function eobToggleDeleted(on) { eobShowDeleted = on; eobSelected.clear(); eobOpen.clear(); eobRender(); }
+async function eobDeleteSelected() {
+  const ids = [...eobSelected]; if (!ids.length) return;
+  const list = ids.map(id => eobClaims.find(c => c.id === id)).filter(Boolean);
+  const restoring = eobShowDeleted;
+  const names = list.slice(0, 8).map(c => `• ${c.member_name} — claim ${c.claim_id} (${c.source_file})`).join('\n') + (list.length > 8 ? `\n• …and ${list.length - 8} more` : '');
+  if (!confirm(restoring
+      ? `Restore ${list.length} record${list.length > 1 ? 's' : ''} to the EOB table?\n\n${names}`
+      : `Delete ${list.length} record${list.length > 1 ? 's' : ''} from the EOB table?\n\n${names}\n\nThey are hidden from the table and totals. The original PDFs stay in the repo, and you can restore them from "Show deleted".`)) return;
+  const ok = await eobCommit(cl => ids.forEach(id => {
+    const r = eobTouch(cl, id);
+    if (restoring) { delete r.deleted; delete r.deletedBy; delete r.deletedAt; }
+    else { r.deleted = true; r.deletedBy = vcWho(); r.deletedAt = new Date().toISOString(); }
+  }), `EOB: ${restoring ? 'restored' : 'deleted'} ${list.length} record(s): ${list.map(c => c.claim_id).join(', ')} (${vcWho()})`);
+  if (ok) { eobSelected.clear(); ids.forEach(id => eobOpen.delete(id)); eobRender(); }
+}
 function eobToggle(id) {
   if (eobOpen.has(id)) {
     const ta = document.getElementById('eobNotes-' + id);
@@ -4286,20 +4329,25 @@ const EOB_COLS = [
 ];
 function eobRender() {
   const head = document.getElementById('eobHead'); if (!head) return;
-  head.innerHTML = EOB_COLS.map(c => `<th class="${c.num ? 'num' : ''}" ${c.nosort ? '' : `onclick="eobSortBy('${c.key}')"`}>${c.label}${eobSort.key === c.key ? `<span class="arr">${eobSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('');
+  const shownIds = eobLoaded ? eobFiltered().map(c => c.id) : [];
+  eobSelected = new Set([...eobSelected].filter(id => shownIds.includes(id)));   // drop selections no longer shown
+  const allOn = shownIds.length > 0 && shownIds.every(id => eobSelected.has(id));
+  head.innerHTML = EOB_COLS.map((c, i) => `<th class="${c.num ? 'num' : ''}" ${c.nosort ? '' : `onclick="eobSortBy('${c.key}')"`}>${i === 0 ? `<input type="checkbox" class="eob-cb" ${allOn ? 'checked' : ''} ${shownIds.length ? '' : 'disabled'} onclick="event.stopPropagation()" onchange="eobSelectAll(this.checked)" aria-label="Select all shown claims"> ` : ''}${c.label}${eobSort.key === c.key ? `<span class="arr">${eobSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('');
   const body = document.getElementById('eobBody'), foot = document.getElementById('eobFoot');
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (!eobLoaded) {
     body.innerHTML = `<tr><td class="eob-empty" colspan="${EOB_COLS.length}">Connect GitHub to load the EOBs.</td></tr>`; foot.innerHTML = '';
     ['eobTClaims', 'eobTBilled', 'eobTPaid', 'eobTPt', 'eobTFlag'].forEach(i => set(i, '—'));
+    eobUpdateDelBtn();
     return;
   }
   // keep any notes being typed across re-renders
   const drafts = {}; document.querySelectorAll('.eob-notes').forEach(t => { drafts[t.dataset.id] = t.value; });
   const rows = eobFiltered();
-  const uniq = eobClaims.filter(c => !c.id.includes('#'));   // count a duplicated claim once
+  const uniq = eobUnique(eobClaims.filter(c => !eobIsDeleted(c)));   // count a duplicated claim once
   const sum = (arr, k) => arr.reduce((s, c) => s + (c[k] || 0), 0);
-  set('eobTClaims', uniq.length); set('eobTClaimsS', `${eobClaims.length} files · ${new Set(uniq.map(c => c.payer)).size} payers`);
+  set('eobTClaims', uniq.length); const nDel = eobClaims.filter(eobIsDeleted).length;
+  set('eobTClaimsS', `${eobClaims.length - nDel} files · ${new Set(uniq.map(c => c.payer)).size} payers${nDel ? ' · ' + nDel + ' deleted' : ''}`);
   set('eobTBilled', eobMoney(sum(uniq, 'claim_charge'))); set('eobTBilledS', `Allowed ${eobMoney(sum(uniq, 'claim_allowed'))}`);
   set('eobTPaid', eobMoney(sum(uniq, 'claim_paid'))); set('eobTPaidS', `${Math.round(sum(uniq, 'claim_paid') / (sum(uniq, 'claim_charge') || 1) * 100)}% of billed`);
   set('eobTPt', eobMoney(sum(uniq, 'claim_patient_resp'))); set('eobTPtS', `${uniq.filter(c => c.claim_patient_resp > 0).length} claims with a patient balance`);
@@ -4307,10 +4355,10 @@ function eobRender() {
   set('eobTFlag', att.length); set('eobTFlagS', att.length ? 'Duplicates, denials or follow-ups' : 'Nothing open');
 
   body.innerHTML = rows.length ? rows.map(c => {
-    const r = eobRec(c.id), open = eobOpen.has(c.id);
+    const r = eobRec(c.id), open = eobOpen.has(c.id), selCls = eobSelected.has(c.id) ? ' sel' : '';
     const dos = c.dos_from === c.dos_to ? eobDate(c.dos_from) : eobDate(c.dos_from) + '–' + eobDate(c.dos_to);
-    return `<tr class="row${open ? ' open' : ''}" onclick="eobToggle('${vcEsc(c.id)}')">
-      <td><div class="who">${open ? '▾' : '▸'} ${vcEsc(c.member_name)}</div><div class="sub">ID ${vcEsc(c.member_id)}</div>
+    return `<tr class="row${open ? ' open' : ''}${selCls}" onclick="eobToggle('${vcEsc(c.id)}')">
+      <td><div class="who"><input type="checkbox" class="eob-cb" ${eobSelected.has(c.id) ? 'checked' : ''} onclick="event.stopPropagation()" onchange="eobSelect('${vcEsc(c.id)}', this.checked)" aria-label="Select claim for ${vcEsc(c.member_name)}"> ${open ? '▾' : '▸'} ${vcEsc(c.member_name)}</div><div class="sub">ID ${vcEsc(c.member_id)}</div>
         <div class="flags">${eobFlags(c).map(f => `<span class="chip ${f.cls}" title="${vcEsc(f.tip)}">${vcEsc(f.label)}</span>`).join('')}</div></td>
       <td class="payer"><div>${vcEsc(c.payer)}</div><div class="sub" style="white-space:normal">${vcEsc(c.plan)}</div></td>
       <td><div class="mono">${vcEsc(c.claim_id)}</div><div class="sub">Acct ${vcEsc(c.patient_account)}</div></td>
@@ -4320,11 +4368,12 @@ function eobRender() {
       <td class="num">${eobMoney(c.claim_charge)}</td><td class="num">${eobMoney(c.claim_allowed)}</td>
       <td class="num">${eobMoney(c.claim_patient_resp)}</td>
       <td class="num"><strong>${eobMoney(c.claim_paid)}</strong></td>
-      <td onclick="event.stopPropagation()"><select class="st ${r.status}" ${eobBusy ? 'disabled' : ''} onchange="eobSetStatus('${vcEsc(c.id)}', this.value)" aria-label="Status for claim ${vcEsc(c.claim_id)}">${EOB_STATUSES.map(s => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select>${r.notes ? '<div class="sub" title="Has notes">📝 notes</div>' : ''}</td>
+      <td onclick="event.stopPropagation()"><select class="st ${r.status}" ${eobBusy ? 'disabled' : ''} onchange="eobSetStatus('${vcEsc(c.id)}', this.value)" aria-label="Status for claim ${vcEsc(c.claim_id)}">${EOB_STATUSES.map(s => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select>${r.notes ? '<div class="sub" title="Has notes">📝 notes</div>' : ''}${r.deleted ? `<div class="sub" style="color:#B42318">Deleted ${vcEsc(eobDate((r.deletedAt || '').slice(0, 10)))}<br>by ${vcEsc(r.deletedBy || '')}</div>` : ''}</td>
     </tr>${open ? eobDetail(c, r, drafts[c.id]) : ''}`;
   }).join('') : `<tr><td class="eob-empty" colspan="${EOB_COLS.length}">No claims match these filters.</td></tr>`;
-  foot.innerHTML = rows.length ? `<tr><td colspan="6">Total · ${rows.length} claim${rows.length > 1 ? 's' : ''} shown${rows.some(c => c.duplicate_of) ? ' (duplicate files counted once)' : ''}</td>
-    ${['claim_charge', 'claim_allowed', 'claim_patient_resp', 'claim_paid'].map(k => `<td class="num">${eobMoney(sum(rows.filter(c => !c.id.includes('#')), k))}</td>`).join('')}<td></td></tr>` : '';
+  foot.innerHTML = rows.length ? `<tr><td colspan="6">Total · ${rows.length} claim${rows.length > 1 ? 's' : ''} shown${eobUnique(rows).length < rows.length ? ' (duplicate files counted once)' : ''}${eobShowDeleted ? ' · deleted records' : ''}</td>
+    ${['claim_charge', 'claim_allowed', 'claim_patient_resp', 'claim_paid'].map(k => `<td class="num">${eobMoney(sum(eobUnique(rows), k))}</td>`).join('')}<td></td></tr>` : '';
+  eobUpdateDelBtn();
 }
 function eobDetail(c, r, draft) {
   const codes = [...new Set(c.lines.flatMap(s => s.adjustments.map(a => a.group + '-' + a.code)))];
@@ -4393,7 +4442,7 @@ function eobExport(kind) {
   const origSwitch = window.switchDashTab;
   window.switchDashTab = function (name) { origSwitch(name); if (name === 'eob') eobEnsureLoaded(); };
   const origLogout = window.doLogout;
-  window.doLogout = function () { eobClaims = []; eobTrack = { claims: {} }; eobSha = null; eobLoaded = false; eobOpen.clear(); eobRender(); eobSetSync('', 'Not loaded'); origLogout(); };
+  window.doLogout = function () { eobSelected.clear(); eobShowDeleted = false; const sd = document.getElementById('eobShowDel'); if (sd) sd.checked = false; eobClaims = []; eobTrack = { claims: {} }; eobSha = null; eobLoaded = false; eobOpen.clear(); eobRender(); eobSetSync('', 'Not loaded'); origLogout(); };
   const origSaveToken = window.vcSaveToken;
   window.vcSaveToken = async function () {
     await origSaveToken();
