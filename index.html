@@ -705,6 +705,79 @@
 .vc-root .pill.Nottested { background:#f1f5f9; color:var(--vc-sub); }
 .vc-root .vc-tstat.pass { color:var(--vc-good); font-weight:600; } .vc-root .vc-tstat.fail { color:#b42318; font-weight:600; }
 @media (max-width:600px){ .vc-root .vc-tc-grid { grid-template-columns:1fr; } }
+
+/* ============ EOB tab (scoped under .eob-root) ============ */
+.eob-root { --e-ink:#1B2733; --e-ink2:#4A5866; --e-mute:#6B7785; --e-line:#E4E8ED; --e-soft:#F6F8FA; --e-navy:#1F4E79;
+  --e-blue:#185FA5; --e-good:#2E7D5B; --e-warn:#B7791F; --e-bad:#C0533A;
+  color:var(--e-ink); font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+.eob-root *, .eob-root *::before, .eob-root *::after { box-sizing:border-box; }
+.eob-root .eob-head { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; justify-content:space-between; margin-bottom:16px; }
+.eob-root .eob-eyebrow { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--e-mute); }
+.eob-root h2 { font-size:22px; margin:2px 0 4px; letter-spacing:-.01em; color:var(--e-ink); }
+.eob-root .eob-sub { margin:0; font-size:13px; color:var(--e-ink2); max-width:680px; line-height:1.5; }
+.eob-root .eob-phi { display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:#8A2D2D; background:#FBEAEA; border:1px solid #F2C9C9; border-radius:999px; padding:2px 8px; vertical-align:2px; }
+.eob-root .eob-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.eob-root .eob-tile { background:#fff; border:1px solid var(--e-line); border-radius:10px; padding:12px 16px; }
+.eob-root .eob-tile .k { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--e-mute); }
+.eob-root .eob-tile .v { font-size:24px; font-weight:700; margin-top:4px; font-variant-numeric:tabular-nums; }
+.eob-root .eob-tile .s { font-size:12px; color:var(--e-ink2); margin-top:2px; }
+.eob-root .eob-tile.alert .v { color:var(--e-bad); }
+.eob-root .eob-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+.eob-root .eob-bar input[type=search] { flex:1; min-width:240px; }
+.eob-root select, .eob-root input[type=search], .eob-root textarea { font:inherit; font-size:13px; color:var(--e-ink); background:#fff;
+  border:1px solid #CBD5E1; border-radius:8px; padding:8px 10px; }
+.eob-root select:focus, .eob-root input:focus, .eob-root textarea:focus { outline:2px solid #93c5fd; outline-offset:1px; }
+.eob-root .eob-spacer { flex:1; }
+.eob-root .eob-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:1px solid #CBD5E1; background:#fff;
+  color:var(--e-ink); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.eob-root .eob-btn:hover:not(:disabled) { background:var(--e-soft); border-color:#94A3B8; }
+.eob-root .eob-btn:disabled { opacity:.45; cursor:not-allowed; }
+.eob-root .eob-btn.primary { background:var(--e-blue); border-color:var(--e-blue); color:#fff; }
+.eob-root .eob-btn.primary:hover:not(:disabled) { background:#0C447C; }
+.eob-root .eob-sync { font-size:12px; padding:5px 10px; border-radius:999px; background:var(--e-soft); color:var(--e-ink2); border:1px solid var(--e-line); }
+.eob-root .eob-sync.ok { background:#E8F4EE; color:var(--e-good); border-color:#BFE0CF; }
+.eob-root .eob-sync.err { background:#FDECEC; color:#B42318; border-color:#F5C2C2; cursor:pointer; }
+.eob-root .eob-wrap { background:#fff; border:1px solid var(--e-line); border-radius:10px; overflow:auto; }
+.eob-root table.eob-t { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.eob-root .eob-t th { position:sticky; top:0; z-index:1; background:#F1F4F8; color:var(--e-ink2); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.04em; text-align:left; padding:9px 10px; border-bottom:1px solid var(--e-line); white-space:nowrap; cursor:pointer; user-select:none; }
+.eob-root .eob-t th.num, .eob-root .eob-t td.num { text-align:right; }
+.eob-root .eob-t th .arr { color:var(--e-mute); font-size:10px; margin-left:3px; }
+.eob-root .eob-t td { padding:9px 10px; border-bottom:1px solid var(--e-line); vertical-align:top; }
+.eob-root .eob-t tbody tr.row { cursor:pointer; }
+.eob-root .eob-t tbody tr.row:hover td { background:#F8FBFF; }
+.eob-root .eob-t tbody tr.row.open td { background:#EEF4FB; }
+.eob-root .eob-t tfoot td { font-weight:700; background:#F6F8FA; border-top:2px solid var(--e-line); }
+.eob-root .eob-t .who { font-weight:600; white-space:nowrap; }
+.eob-root .eob-t .flags { margin-top:5px; max-width:230px; }
+.eob-root .eob-t td.payer { max-width:210px; }
+.eob-root .eob-t td.procs { max-width:120px; }
+.eob-root .eob-t .sub { color:var(--e-mute); font-size:11.5px; margin-top:2px; white-space:nowrap; }
+.eob-root .eob-t .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11.5px; }
+.eob-root .chip { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; margin:0 3px 3px 0; white-space:nowrap; }
+.eob-root .chip.dup { background:#FFF4D6; color:#8A5A00; }
+.eob-root .chip.den { background:#FDECEC; color:#B42318; }
+.eob-root .chip.pt { background:#EEF2FF; color:#3B4CB8; }
+.eob-root .chip.qmb { background:#F3E8FF; color:#6B21A8; }
+.eob-root .chip.other { background:#EEF1F4; color:var(--e-ink2); }
+.eob-root .st { font:inherit; font-size:12px; font-weight:600; padding:4px 6px; border-radius:6px; border:1px solid #CBD5E1; background:#fff; }
+.eob-root .st.New { color:var(--e-blue); } .eob-root .st.Posted { color:var(--e-good); } .eob-root .st.Follow-up { color:var(--e-warn); }
+.eob-root .st.Appealed { color:#6B21A8; } .eob-root .st.Closed { color:var(--e-mute); }
+.eob-root tr.detail td { background:#FBFCFE; padding:14px 18px 18px; }
+.eob-root .eob-dgrid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:18px; }
+.eob-root .eob-dlabel { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--e-mute); margin:0 0 6px; }
+.eob-root table.eob-lines { width:100%; border-collapse:collapse; font-size:12px; background:#fff; border:1px solid var(--e-line); }
+.eob-root .eob-lines th { background:#F6F8FA; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--e-ink2); text-align:left; padding:6px 8px; border-bottom:1px solid var(--e-line); }
+.eob-root .eob-lines td { padding:6px 8px; border-bottom:1px solid var(--e-line); vertical-align:top; }
+.eob-root .eob-lines .num { text-align:right; }
+.eob-root dl.eob-kv { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0 0 12px; font-size:12.5px; }
+.eob-root dl.eob-kv dt { color:var(--e-mute); }
+.eob-root dl.eob-kv dd { margin:0; }
+.eob-root .eob-codes { font-size:12px; line-height:1.5; margin:0 0 12px; padding-left:18px; color:var(--e-ink2); }
+.eob-root .eob-notes { width:100%; min-height:80px; resize:vertical; background:#EAF7EC; border-color:#9FD3AC; line-height:1.5; }
+.eob-root .eob-hint { font-size:11.5px; color:var(--e-mute); margin-top:4px; }
+.eob-root .eob-empty { padding:32px; text-align:center; color:var(--e-mute); font-size:13px; }
+@media (max-width:1000px){ .eob-root .eob-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } .eob-root .eob-dgrid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -808,6 +881,7 @@
     <button class="dash-tab-btn" id="tabBtn-remediation" onclick="switchDashTab('remediation')">Remediation Tracker</button>
     <button class="dash-tab-btn" id="tabBtn-kpi" onclick="switchDashTab('kpi')">KPI Report</button>
     <button class="dash-tab-btn" id="tabBtn-vendor" onclick="switchDashTab('vendor')">Compliance</button>
+    <button class="dash-tab-btn" id="tabBtn-eob" onclick="switchDashTab('eob')">EOB (Explanation Of Benefits)</button>
     <button class="dash-tab-btn" id="tabBtn-erd" onclick="switchDashTab('erd')" style="display:none">ERD</button>
     <button class="dash-tab-btn" id="tabBtn-sysmap" onclick="switchDashTab('sysmap')" style="display:none">Systems Map</button>
   </div>
@@ -1657,12 +1731,54 @@
   </div>
   </div><!-- /tabPanel-vendor -->
 
+  <div id="tabPanel-eob" class="tab-panel">
+  <div class="eob-root" style="max-width:1400px;margin:0 auto">
+    <div class="eob-head">
+      <div>
+        <div class="eob-eyebrow">Claims &amp; remittance</div>
+        <h2>Explanation of Benefits (EOB) <span class="eob-phi">Contains PHI</span></h2>
+        <p class="eob-sub">One row per claim from the EXPLANATION OF BENEFITS folder. Click a row for its service lines, adjustment codes and the original PDF. Status and notes save to the private <strong>compliance_remediation</strong> repo.</p>
+      </div>
+    </div>
+
+    <div class="eob-tiles">
+      <div class="eob-tile"><div class="k">Claims</div><div class="v" id="eobTClaims">—</div><div class="s" id="eobTClaimsS">&nbsp;</div></div>
+      <div class="eob-tile"><div class="k">Billed</div><div class="v" id="eobTBilled">—</div><div class="s" id="eobTBilledS">&nbsp;</div></div>
+      <div class="eob-tile"><div class="k">Paid by payer</div><div class="v" id="eobTPaid">—</div><div class="s" id="eobTPaidS">&nbsp;</div></div>
+      <div class="eob-tile"><div class="k">Patient responsibility</div><div class="v" id="eobTPt">—</div><div class="s" id="eobTPtS">&nbsp;</div></div>
+      <div class="eob-tile alert"><div class="k">Needs attention</div><div class="v" id="eobTFlag">—</div><div class="s" id="eobTFlagS">&nbsp;</div></div>
+    </div>
+
+    <div class="eob-bar">
+      <input type="search" id="eobSearch" placeholder="Search patient, claim #, EFT #, code…" oninput="eobRender()">
+      <select id="eobPayer" onchange="eobRender()"><option value="All">All payers</option></select>
+      <select id="eobStatus" onchange="eobRender()"><option value="All">All statuses</option></select>
+      <select id="eobFlag" onchange="eobRender()">
+        <option value="All">All claims</option><option value="flag">Needs attention</option>
+        <option value="dup">Duplicate file</option><option value="den">Denied line</option><option value="pt">Patient owes</option>
+      </select>
+      <div class="eob-spacer"></div>
+      <span class="eob-sync" id="eobSync">Not loaded</span>
+      <button class="eob-btn" type="button" onclick="eobReload()">↻ Reload</button>
+      <button class="eob-btn" type="button" onclick="eobExport('claims')">⭳ Claims CSV</button>
+      <button class="eob-btn" type="button" onclick="eobExport('lines')">⭳ Lines CSV</button>
+    </div>
+
+    <div class="eob-wrap"><table class="eob-t">
+      <thead><tr id="eobHead"></tr></thead>
+      <tbody id="eobBody"><tr><td class="eob-empty" colspan="12">Connect GitHub to load the EOBs.</td></tr></tbody>
+      <tfoot id="eobFoot"></tfoot>
+    </table></div>
+  </div>
+  </div><!-- /tabPanel-eob -->
+
+
 
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 <script>
-const BUILD_VERSION = '2026.10.30-policy-logo';
+const BUILD_VERSION = '2026.12.02-eob';
 console.log('CATCH Dashboard build:', BUILD_VERSION);
 
 // ══ CONSTANTS ════════════════════════════════════════════════════════════════
@@ -3997,5 +4113,296 @@ function vcRenderDetail() {
   window.addEventListener('resize', sync);
 })();
 </script>
+
+<script>
+// ══ EOB TAB ══════════════════════════════════════════════════════════════════
+// Claims come from eob/eob_claims.json in the private compliance_remediation repo
+// (built from the EXPLANATION OF BENEFITS PDFs by scripts/parse_eob.py).
+// Tracking status + notes per claim are saved to eob/tracking.json.
+// Reuses the Compliance tab's GitHub helpers (vcGetFile, vcPutFile, vcB64 …).
+const EOB_DATA_PATH = 'eob/eob_claims.json', EOB_TRACK_PATH = 'eob/tracking.json', EOB_SRC_DIR = 'eob/source/';
+const EOB_STATUSES = ['New', 'Posted', 'Follow-up', 'Appealed', 'Closed'];
+const EOB_REMARKS = {
+  N522: 'Duplicate of a claim processed, or to be processed, as a crossover claim.',
+  N381: 'Consult the contractual agreement for restrictions / billing / payment information.',
+  N782: 'Patient is a Medicaid / Qualified Medicare Beneficiary: review for wrongfully collected coinsurance; it may be billed to a subsequent payer.',
+};
+let eobClaims = [], eobCarc = {}, eobGroups = {}, eobTrack = { claims: {} }, eobSha = null;
+let eobLoaded = false, eobLoading = false, eobBusy = false, eobOpen = new Set(), eobSort = { key: 'eft_date', dir: -1 };
+
+const eobMoney = n => (n == null || isNaN(n)) ? '' : '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eobDate = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return `${m}/${dd}/${y}`; };
+const eobRec = id => Object.assign({ status: 'New', notes: '' }, eobTrack.claims[id] || {});
+
+function eobSetSync(kind, text, connect) {
+  const el = document.getElementById('eobSync'); if (!el) return;
+  el.className = 'eob-sync ' + (kind || ''); el.textContent = text; el.onclick = connect ? eobConnect : null;
+}
+// The token dialog lives in the Compliance tab; lift it out so it shows from here too.
+function eobConnect() {
+  const bg = document.getElementById('vcTokenBg');
+  if (bg && !bg.dataset.lifted) { const host = document.createElement('div'); host.className = 'vc-root'; host.appendChild(bg); document.body.appendChild(host); bg.dataset.lifted = '1'; }
+  vcOpenToken();
+}
+
+async function eobLoadTracking() {
+  const r = await vcGetFile(EOB_TRACK_PATH);
+  if (!r) { eobTrack = { claims: {} }; eobSha = null; return; }
+  const j = await r.json(); eobSha = j.sha;
+  eobTrack = JSON.parse(j.content ? vcUnB64(j.content) : await (await vcGetFile(EOB_TRACK_PATH, true)).text());
+  if (!eobTrack.claims) eobTrack.claims = {};
+}
+async function eobLoad() {
+  if (eobLoading) return;
+  if (!getGithubToken()) { eobLoaded = false; eobRender(); eobSetSync('err', '🔗 Connect GitHub to load (click here)', true); return; }
+  eobLoading = true; eobSetSync('', '⏳ Loading from GitHub…');
+  try {
+    const r = await vcGetFile(EOB_DATA_PATH, true);
+    if (!r) throw new Error(EOB_DATA_PATH + ' not found in the repo');
+    const d = await r.json();
+    eobClaims = d.claims || []; eobCarc = d.carc || {}; eobGroups = d.groups || {};
+    await eobLoadTracking();
+    eobLoaded = true;
+    eobSetSync('ok', '✔ Synced · ' + new Date().toLocaleTimeString());
+    eobFillFilters();
+  } catch (e) {
+    eobLoaded = false;
+    const auth = /rejected/.test(e.message);
+    eobSetSync('err', '✗ ' + e.message + (auth ? ' — click to reconnect' : ''), auth);
+  } finally { eobLoading = false; eobRender(); }
+}
+function eobEnsureLoaded() { if (!eobLoaded) eobLoad(); else eobRender(); }
+async function eobReload() {
+  if (eobNotesDirty() && !confirm('You have unsaved notes. Reload anyway?')) return;
+  eobLoaded = false; await eobLoad();
+}
+
+// Save tracking with conflict retry: re-applies this change to the latest file, so edits by others are kept.
+async function eobCommit(mutate, message) {
+  if (!getGithubToken()) { eobConnect(); return false; }
+  eobBusy = true; eobSetSync('', 'Saving to GitHub…');
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const next = JSON.parse(JSON.stringify(eobTrack));
+      mutate(next.claims);
+      next.updatedAt = new Date().toISOString();
+      const res = await vcPutFile(EOB_TRACK_PATH, vcB64(JSON.stringify(next, null, 2)), message, eobSha);
+      if (res.ok) { eobSha = (await res.json()).content.sha; eobTrack = next; eobSetSync('ok', '✔ Saved · ' + new Date().toLocaleTimeString()); return true; }
+      if (res.status === 409 || res.status === 422) { await eobLoadTracking(); continue; }
+      if (res.status === 401 || res.status === 403) throw new Error('GitHub rejected the token — click to reconnect');
+      const err = await res.json().catch(() => ({})); throw new Error(err.message || 'HTTP ' + res.status);
+    }
+    throw new Error('the file kept changing — click Reload and try again');
+  } catch (e) { eobSetSync('err', '✗ Not saved: ' + e.message, /token/.test(e.message)); return false; }
+  finally { eobBusy = false; eobRender(); }
+}
+function eobTouch(claims, id) {
+  const r = claims[id] = claims[id] || { status: 'New', notes: '' };
+  r.updatedBy = vcWho(); r.updatedAt = new Date().toISOString(); return r;
+}
+async function eobSetStatus(id, status) {
+  if (eobRec(id).status === status) return;
+  const c = eobClaims.find(x => x.id === id);
+  await eobCommit(cl => { eobTouch(cl, id).status = status; }, `EOB: claim ${c ? c.claim_id : id} → ${status} (${vcWho()})`);
+}
+async function eobSaveNotes(id) {
+  const ta = document.getElementById('eobNotes-' + id); if (!ta) return;
+  const text = ta.value, c = eobClaims.find(x => x.id === id);
+  if (await eobCommit(cl => { eobTouch(cl, id).notes = text; }, `EOB: claim ${c ? c.claim_id : id} notes updated (${vcWho()})`)) {
+    const h = document.getElementById('eobNotesHint-' + id); if (h) h.textContent = 'Notes saved.';
+  }
+}
+function eobNotesDirty() {
+  return [...document.querySelectorAll('.eob-notes')].some(t => t.value !== eobRec(t.dataset.id).notes);
+}
+
+async function eobOpenPdf(id) {
+  const c = eobClaims.find(x => x.id === id); if (!c) return;
+  const w = window.open('', '_blank');   // open first so the browser does not block the pop-up
+  try {
+    eobSetSync('', `⏳ Opening ${c.source_file}…`);
+    const r = await vcGetFile(EOB_SRC_DIR + c.source_file, true);
+    if (!r) throw new Error('PDF not found in the repo');
+    const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'application/pdf' }));
+    if (w) w.location = url; else window.location = url;
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+    eobSetSync('ok', '✔ Opened ' + c.source_file);
+  } catch (e) { if (w) w.close(); eobSetSync('err', '✗ ' + e.message); }
+}
+
+// ── flags & filtering ───────────────────────────────────────────────────────
+function eobFlags(c) {
+  const f = [];
+  if (c.duplicate_of) f.push({ cls: 'dup', key: 'dup', label: 'Duplicate file', tip: 'Same claim also in: ' + c.duplicate_of });
+  if (c.denied_lines) f.push({ cls: 'den', key: 'den', label: c.denied_lines + ' denied line' + (c.denied_lines > 1 ? 's' : ''), tip: 'A billed line was paid $0' });
+  if (c.claim_patient_resp > 0) f.push({ cls: 'pt', key: 'pt', label: 'Patient owes ' + eobMoney(c.claim_patient_resp), tip: 'Patient responsibility (coinsurance / deductible / copay)' });
+  (c.remarks || []).forEach(r => f.push({ cls: r === 'N782' ? 'qmb' : 'other', key: r, label: r === 'N782' ? 'QMB / Medicaid' : r, tip: r + ': ' + (EOB_REMARKS[r] || 'Remark code') }));
+  return f;
+}
+const eobNeedsAttention = c => { const s = eobRec(c.id).status; return s !== 'Closed' && (s === 'Follow-up' || !!c.duplicate_of || c.denied_lines > 0); };
+function eobFiltered() {
+  const q = (document.getElementById('eobSearch').value || '').trim().toLowerCase();
+  const payer = document.getElementById('eobPayer').value, st = document.getElementById('eobStatus').value, fl = document.getElementById('eobFlag').value;
+  let rows = eobClaims.filter(c => {
+    if (payer !== 'All' && c.payer !== payer) return false;
+    if (st !== 'All' && eobRec(c.id).status !== st) return false;
+    if (fl === 'flag' && !eobNeedsAttention(c)) return false;
+    if (fl === 'dup' && !c.duplicate_of) return false;
+    if (fl === 'den' && !c.denied_lines) return false;
+    if (fl === 'pt' && !(c.claim_patient_resp > 0)) return false;
+    if (!q) return true;
+    return [c.member_name, c.member_id, c.patient_account, c.claim_id, c.check_eft_number, c.procedures, c.payer, c.plan, c.source_file, eobRec(c.id).notes]
+      .join(' ').toLowerCase().includes(q);
+  });
+  const k = eobSort.key, d = eobSort.dir;
+  const val = c => k === 'status' ? eobRec(c.id).status : c[k];
+  rows.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'number' ? x - y : String(x || '').localeCompare(String(y || ''))) * d; });
+  return rows;
+}
+function eobFillFilters() {
+  const p = document.getElementById('eobPayer'), cur = p.value;
+  p.innerHTML = '<option value="All">All payers</option>' + [...new Set(eobClaims.map(c => c.payer))].sort().map(x => `<option>${vcEsc(x)}</option>`).join('');
+  p.value = [...p.options].some(o => o.value === cur) ? cur : 'All';
+  const s = document.getElementById('eobStatus');
+  if (s.options.length === 1) s.innerHTML += EOB_STATUSES.map(x => `<option>${x}</option>`).join('');
+}
+function eobSortBy(key) { eobSort = { key, dir: eobSort.key === key ? -eobSort.dir : (['member_name', 'payer', 'status'].includes(key) ? 1 : -1) }; eobRender(); }
+function eobToggle(id) {
+  if (eobOpen.has(id)) {
+    const ta = document.getElementById('eobNotes-' + id);
+    if (ta && ta.value !== eobRec(id).notes && !confirm('You have unsaved notes on this claim. Close anyway?')) return;
+    eobOpen.delete(id);
+  } else eobOpen.add(id);
+  eobRender();
+}
+
+// ── rendering ───────────────────────────────────────────────────────────────
+const EOB_COLS = [
+  { key: 'member_name', label: 'Patient' }, { key: 'payer', label: 'Payer / plan' }, { key: 'claim_id', label: 'Claim #' },
+  { key: 'dos_from', label: 'Date of service' }, { key: 'procedures', label: 'Procedures' }, { key: 'eft_date', label: 'Check / EFT' },
+  { key: 'claim_charge', label: 'Billed', num: 1 }, { key: 'claim_allowed', label: 'Allowed', num: 1 },
+  { key: 'claim_patient_resp', label: 'Patient', num: 1 },
+  { key: 'claim_paid', label: 'Paid', num: 1 }, { key: 'status', label: 'Status' },
+];
+function eobRender() {
+  const head = document.getElementById('eobHead'); if (!head) return;
+  head.innerHTML = EOB_COLS.map(c => `<th class="${c.num ? 'num' : ''}" ${c.nosort ? '' : `onclick="eobSortBy('${c.key}')"`}>${c.label}${eobSort.key === c.key ? `<span class="arr">${eobSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('');
+  const body = document.getElementById('eobBody'), foot = document.getElementById('eobFoot');
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  if (!eobLoaded) {
+    body.innerHTML = `<tr><td class="eob-empty" colspan="${EOB_COLS.length}">Connect GitHub to load the EOBs.</td></tr>`; foot.innerHTML = '';
+    ['eobTClaims', 'eobTBilled', 'eobTPaid', 'eobTPt', 'eobTFlag'].forEach(i => set(i, '—'));
+    return;
+  }
+  // keep any notes being typed across re-renders
+  const drafts = {}; document.querySelectorAll('.eob-notes').forEach(t => { drafts[t.dataset.id] = t.value; });
+  const rows = eobFiltered();
+  const uniq = eobClaims.filter(c => !c.id.includes('#'));   // count a duplicated claim once
+  const sum = (arr, k) => arr.reduce((s, c) => s + (c[k] || 0), 0);
+  set('eobTClaims', uniq.length); set('eobTClaimsS', `${eobClaims.length} files · ${new Set(uniq.map(c => c.payer)).size} payers`);
+  set('eobTBilled', eobMoney(sum(uniq, 'claim_charge'))); set('eobTBilledS', `Allowed ${eobMoney(sum(uniq, 'claim_allowed'))}`);
+  set('eobTPaid', eobMoney(sum(uniq, 'claim_paid'))); set('eobTPaidS', `${Math.round(sum(uniq, 'claim_paid') / (sum(uniq, 'claim_charge') || 1) * 100)}% of billed`);
+  set('eobTPt', eobMoney(sum(uniq, 'claim_patient_resp'))); set('eobTPtS', `${uniq.filter(c => c.claim_patient_resp > 0).length} claims with a patient balance`);
+  const att = [...new Set(eobClaims.filter(eobNeedsAttention).map(c => c.claim_id))];
+  set('eobTFlag', att.length); set('eobTFlagS', att.length ? 'Duplicates, denials or follow-ups' : 'Nothing open');
+
+  body.innerHTML = rows.length ? rows.map(c => {
+    const r = eobRec(c.id), open = eobOpen.has(c.id);
+    const dos = c.dos_from === c.dos_to ? eobDate(c.dos_from) : eobDate(c.dos_from) + '–' + eobDate(c.dos_to);
+    return `<tr class="row${open ? ' open' : ''}" onclick="eobToggle('${vcEsc(c.id)}')">
+      <td><div class="who">${open ? '▾' : '▸'} ${vcEsc(c.member_name)}</div><div class="sub">ID ${vcEsc(c.member_id)}</div>
+        <div class="flags">${eobFlags(c).map(f => `<span class="chip ${f.cls}" title="${vcEsc(f.tip)}">${vcEsc(f.label)}</span>`).join('')}</div></td>
+      <td class="payer"><div>${vcEsc(c.payer)}</div><div class="sub" style="white-space:normal">${vcEsc(c.plan)}</div></td>
+      <td><div class="mono">${vcEsc(c.claim_id)}</div><div class="sub">Acct ${vcEsc(c.patient_account)}</div></td>
+      <td>${dos}</td>
+      <td class="mono procs">${vcEsc(c.procedures)}</td>
+      <td><div class="mono">${vcEsc(c.check_eft_number)}</div><div class="sub">${eobDate(c.eft_date)} · ${eobMoney(c.payment_amount)}</div></td>
+      <td class="num">${eobMoney(c.claim_charge)}</td><td class="num">${eobMoney(c.claim_allowed)}</td>
+      <td class="num">${eobMoney(c.claim_patient_resp)}</td>
+      <td class="num"><strong>${eobMoney(c.claim_paid)}</strong></td>
+      <td onclick="event.stopPropagation()"><select class="st ${r.status}" ${eobBusy ? 'disabled' : ''} onchange="eobSetStatus('${vcEsc(c.id)}', this.value)" aria-label="Status for claim ${vcEsc(c.claim_id)}">${EOB_STATUSES.map(s => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select>${r.notes ? '<div class="sub" title="Has notes">📝 notes</div>' : ''}</td>
+    </tr>${open ? eobDetail(c, r, drafts[c.id]) : ''}`;
+  }).join('') : `<tr><td class="eob-empty" colspan="${EOB_COLS.length}">No claims match these filters.</td></tr>`;
+  foot.innerHTML = rows.length ? `<tr><td colspan="6">Total · ${rows.length} claim${rows.length > 1 ? 's' : ''} shown${rows.some(c => c.duplicate_of) ? ' (duplicate files counted once)' : ''}</td>
+    ${['claim_charge', 'claim_allowed', 'claim_patient_resp', 'claim_paid'].map(k => `<td class="num">${eobMoney(sum(rows.filter(c => !c.id.includes('#')), k))}</td>`).join('')}<td></td></tr>` : '';
+}
+function eobDetail(c, r, draft) {
+  const codes = [...new Set(c.lines.flatMap(s => s.adjustments.map(a => a.group + '-' + a.code)))];
+  const other = c.eft_unexplained;
+  return `<tr class="detail"><td colspan="${EOB_COLS.length}"><div class="eob-dgrid">
+    <div>
+      <div class="eob-dlabel">Service lines</div>
+      <table class="eob-lines"><thead><tr><th>DOS</th><th>Procedure</th><th>Mod</th><th class="num">Units</th><th class="num">Billed</th><th class="num">Allowed</th><th>Adjustments</th><th class="num">Patient</th><th class="num">Paid</th></tr></thead><tbody>
+      ${c.lines.map(s => `<tr><td>${eobDate(s.dos)}</td><td class="mono">${vcEsc(s.procedure)}</td><td>${vcEsc(s.modifiers)}</td><td class="num">${s.units ?? ''}</td>
+        <td class="num">${eobMoney(s.charge)}</td><td class="num">${s.allowed ? eobMoney(s.allowed) : '—'}</td>
+        <td>${s.adjustments.map(a => `<span title="${vcEsc((eobGroups[a.group] || a.group) + ': ' + (eobCarc[a.code] || ''))}">${a.group}-${a.code} ${eobMoney(a.amount)}</span>`).join('<br>')}</td>
+        <td class="num">${eobMoney(s.patient_resp)}</td><td class="num"><strong>${eobMoney(s.paid)}</strong></td></tr>`).join('')}
+      </tbody></table>
+      <div class="eob-dlabel" style="margin-top:14px">What the codes mean</div>
+      <ul class="eob-codes">${codes.map(k => { const [g, n] = k.split('-'); return `<li><b>${k}</b> — ${vcEsc(eobGroups[g] || g)}: ${vcEsc(eobCarc[n] || 'see payer code list')}</li>`; }).join('')}
+        ${(c.remarks || []).map(k => `<li><b>${k}</b> — ${vcEsc(EOB_REMARKS[k] || 'Remark code')}</li>`).join('')}</ul>
+      ${c.duplicate_of ? `<p class="eob-hint" style="color:#8A5A00">⚠ The same claim is also in <b>${vcEsc(c.duplicate_of)}</b>. Keep one copy and close the other.</p>` : ''}
+    </div>
+    <div>
+      <div class="eob-dlabel">Payment</div>
+      <dl class="eob-kv">
+        <dt>Payer</dt><dd>${vcEsc(c.payer)}</dd>
+        <dt>Plan</dt><dd>${vcEsc(c.plan)}${c.group_policy ? ' · Group ' + vcEsc(c.group_policy) : ''}</dd>
+        ${c.crossover_carrier ? `<dt>Crossover</dt><dd>${vcEsc(c.crossover_carrier)}</dd>` : ''}
+        <dt>Check / EFT</dt><dd class="mono">${vcEsc(c.check_eft_number)}${c.payment_method ? ' (' + vcEsc(c.payment_method) + ')' : ''}</dd>
+        <dt>Paid on</dt><dd>${eobDate(c.eft_date)}${c.era_date && c.era_date !== c.eft_date ? ' · ERA ' + eobDate(c.era_date) : ''}</dd>
+        <dt>Payment total</dt><dd>${eobMoney(c.payment_amount)}${c.provider_adjustments ? ` (incl. provider adjustment ${eobMoney(c.provider_adjustments)})` : ''}</dd>
+        ${Math.abs(other) > 0.005 ? `<dt>Not in folder</dt><dd>${eobMoney(other)} of this payment is for other claims</dd>` : ''}
+        ${c.claim_received_date ? `<dt>Received</dt><dd>${eobDate(c.claim_received_date)}</dd>` : ''}
+        ${c.claim_status ? `<dt>Claim status</dt><dd>${vcEsc(c.claim_status)}</dd>` : ''}
+        ${c.rendering_provider ? `<dt>Rendering</dt><dd>${vcEsc(c.rendering_provider)}</dd>` : ''}
+        <dt>Payee</dt><dd>${vcEsc(c.payee)}</dd>
+        <dt>Source</dt><dd>${vcEsc(c.source_file)} <span class="sub">(${vcEsc(c.format)})</span></dd>
+      </dl>
+      <button class="eob-btn primary" type="button" onclick="eobOpenPdf('${vcEsc(c.id)}')">📄 Open original PDF</button>
+      <div class="eob-dlabel" style="margin-top:14px"><label for="eobNotes-${vcEsc(c.id)}">Notes</label></div>
+      <textarea class="eob-notes" id="eobNotes-${vcEsc(c.id)}" data-id="${vcEsc(c.id)}" placeholder="Posting, follow-up, appeal or balance notes…" oninput="document.getElementById('eobNotesHint-${vcEsc(c.id)}').textContent='Unsaved changes'">${vcEsc(draft != null ? draft : r.notes)}</textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <span class="eob-hint" id="eobNotesHint-${vcEsc(c.id)}">${draft != null && draft !== r.notes ? 'Unsaved changes' : (r.updatedAt ? 'Updated ' + vcEsc(vcFmtDate(r.updatedAt)) + ' by ' + vcEsc(r.updatedBy || '') : '&nbsp;')}</span>
+        <button class="eob-btn primary" type="button" ${eobBusy ? 'disabled' : ''} onclick="eobSaveNotes('${vcEsc(c.id)}')">Save notes</button>
+      </div>
+    </div>
+  </div></td></tr>`;
+}
+
+// ── CSV export of what is shown ─────────────────────────────────────────────
+function eobExport(kind) {
+  if (!eobLoaded) return;
+  const rows = eobFiltered(), q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  let cols, data;
+  if (kind === 'lines') {
+    cols = ['member_name', 'member_id', 'payer', 'claim_id', 'dos', 'procedure', 'modifiers', 'units', 'charge', 'allowed', 'adjustment', 'patient_resp', 'paid', 'adjustments', 'check_eft_number', 'eft_date', 'status'];
+    data = rows.flatMap(c => c.lines.map(s => ({ ...c, ...s, adjustments: s.adjustments.map(a => `${a.group}-${a.code} ${a.amount.toFixed(2)}`).join('; '), status: eobRec(c.id).status })));
+  } else {
+    cols = ['member_name', 'member_id', 'patient_account', 'payer', 'plan', 'claim_id', 'dos_from', 'dos_to', 'procedures', 'check_eft_number', 'eft_date', 'payment_amount', 'claim_charge', 'claim_allowed', 'claim_adjustment', 'claim_patient_resp', 'claim_paid', 'adjustment_codes', 'remarks', 'duplicate_of', 'status', 'notes', 'source_file'];
+    data = rows.map(c => ({ ...c, remarks: (c.remarks || []).join(' '), status: eobRec(c.id).status, notes: eobRec(c.id).notes }));
+  }
+  const csv = [cols.join(','), ...data.map(d => cols.map(k => q(d[k])).join(','))].join('\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  const a = document.createElement('a'); a.href = url; a.download = `EOB_${kind}_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+// ── wiring ──────────────────────────────────────────────────────────────────
+(function () {
+  const origSwitch = window.switchDashTab;
+  window.switchDashTab = function (name) { origSwitch(name); if (name === 'eob') eobEnsureLoaded(); };
+  const origLogout = window.doLogout;
+  window.doLogout = function () { eobClaims = []; eobTrack = { claims: {} }; eobSha = null; eobLoaded = false; eobOpen.clear(); eobRender(); eobSetSync('', 'Not loaded'); origLogout(); };
+  const origSaveToken = window.vcSaveToken;
+  window.vcSaveToken = async function () {
+    await origSaveToken();
+    const p = document.getElementById('tabPanel-eob');
+    if (p && p.classList.contains('active')) eobLoad();
+  };
+  eobRender();
+})();
+</script>
+
 </body>
 </html>
