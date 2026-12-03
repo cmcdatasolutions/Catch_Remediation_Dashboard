@@ -790,6 +790,88 @@
 .eob-root .eob-wrap { max-height:calc(100vh - var(--hdr-h, 78px) - var(--tabs-h, 59px) - 32px); overflow:auto; overscroll-behavior:contain; }
 .eob-root .eob-t > thead > tr > th { top:0; z-index:5; box-shadow:inset 0 -1px 0 var(--e-line), 0 3px 6px -4px rgba(15,30,50,.25); }
 .eob-root .eob-t > tfoot > tr > td { position:sticky; bottom:0; z-index:4; }
+
+/* ============ Roadmap tab (scoped under .rm-root) ============ */
+.rm-root { --r-ink:#1B2733; --r-ink2:#4A5866; --r-mute:#6B7785; --r-line:#E4E8ED; --r-soft:#F6F8FA; --r-navy:#1F4E79;
+  color:var(--r-ink); font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+.rm-root *, .rm-root *::before, .rm-root *::after { box-sizing:border-box; }
+.rm-root .rm-head { display:flex; gap:16px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px; }
+.rm-root .rm-eyebrow { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--r-mute); }
+.rm-root .rm-eyebrow span { color:var(--r-navy); }
+.rm-root h2 { font-size:24px; margin:2px 0 6px; letter-spacing:-.01em; }
+.rm-root .rm-sub { margin:0; font-size:13.5px; color:var(--r-ink2); max-width:760px; line-height:1.55; }
+.rm-root .rm-btn { padding:8px 14px; border-radius:8px; border:1px solid #CBD5E1; background:#fff; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; color:var(--r-ink); }
+.rm-root .rm-btn:hover { background:var(--r-soft); }
+.rm-root .rm-ill { background:#fff; border:1px solid var(--r-line); border-radius:12px; padding:14px 18px 6px; margin-bottom:16px; }
+.rm-root .rm-ill-title, .rm-root .rm-sec-t { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--r-mute); }
+.rm-root .rm-svg { width:100%; height:auto; display:block; margin-top:4px; }
+.rm-root .rm-svg text { font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; font-size:14px; font-weight:700; fill:var(--r-ink); text-anchor:middle; }
+.rm-root .rm-svg text.s { font-size:11.5px; font-weight:500; fill:var(--r-ink2); }
+.rm-root .rm-svg .rm-svg-k { font-size:10.5px; font-weight:700; fill:var(--r-mute); letter-spacing:.08em; }
+.rm-root .rm-svg .rm-svg-note { font-size:11.5px; font-weight:600; fill:#C26A1B; }
+.rm-root .rm-node rect { fill:color-mix(in srgb, var(--c) 9%, #fff); stroke:var(--c); stroke-width:1.5; }
+.rm-root .rm-core rect { fill:#1F4E79; }
+.rm-root .rm-core text { fill:#fff; font-size:16px; } .rm-root .rm-core text.s { fill:#D6E4F2; font-size:12px; }
+.rm-root .rm-edge { fill:none; stroke:#94A3B8; stroke-width:1.6; }
+.rm-root .rm-filter { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.rm-root .rm-filter button { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid #CBD5E1;
+  background:#fff; font:inherit; font-size:12.5px; font-weight:600; color:var(--r-ink2); cursor:pointer; }
+.rm-root .rm-filter button.on { background:var(--r-navy); border-color:var(--r-navy); color:#fff; }
+.rm-root .rm-dot { width:9px; height:9px; border-radius:50%; background:var(--c, var(--r-navy)); display:inline-block; flex:none; }
+.rm-root .rm-filter button.on .rm-dot { box-shadow:0 0 0 2px #fff; }
+.rm-root .rm-gwrap { background:#fff; border:1px solid var(--r-line); border-radius:12px; overflow:hidden; }
+.rm-root .rm-gantt { padding:8px 34px 4px 16px; overflow-x:auto; }
+.rm-root .rm-row { display:grid; grid-template-columns:240px minmax(560px,1fr); align-items:center; min-height:28px; }
+.rm-root .rm-lab { font-size:12.5px; color:var(--r-ink); padding-right:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rm-root .rm-track { position:relative; height:28px; }
+.rm-root .rm-hdr .rm-track { height:24px; }
+.rm-root .rm-phase { position:absolute; top:2px; height:20px; border-radius:5px; background:#EEF2F7; color:var(--r-ink2); font-size:11px; font-weight:700;
+  display:flex; align-items:center; padding:0 8px; white-space:nowrap; overflow:hidden; border-right:2px solid #fff; }
+.rm-root .rm-month { position:absolute; top:4px; font-size:11px; font-weight:700; color:var(--r-mute); padding-left:6px; border-left:1px solid var(--r-line); height:20px; }
+.rm-root .rm-vl { position:absolute; top:0; bottom:0; width:1px; background:#EEF1F4; }
+.rm-root .rm-gl { position:absolute; top:0; bottom:0; width:0; border-left:1.5px dashed #C9D3DE; }
+.rm-root .rm-today { position:absolute; top:0; bottom:0; width:2px; background:#C0533A; z-index:2; }
+.rm-root .rm-gates .rm-track { height:30px; }
+.rm-root .rm-gate-k { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--r-mute); }
+.rm-root .rm-gate { position:absolute; top:3px; transform:translateX(-50%); display:flex; align-items:center; gap:4px; background:none; border:none; cursor:pointer; padding:0; font:inherit; }
+.rm-root .rm-gate.left { flex-direction:row-reverse; transform:translateX(calc(-100% + 6px)); }
+.rm-root .rm-gate i { width:11px; height:11px; background:var(--r-navy); transform:rotate(45deg); display:block; }
+.rm-root .rm-gate span { white-space:nowrap; font-size:11px; font-weight:700; color:var(--r-navy); background:#fff; padding:1px 4px; border-radius:4px; }
+.rm-root .rm-lane { border-top:1px solid var(--r-line); padding:6px 0 8px; }
+.rm-root .rm-lane-h { display:flex; align-items:center; gap:8px; padding:4px 0 4px; font-size:13px; }
+.rm-root .rm-lane-h .rm-dot { background:var(--c); width:11px; height:11px; }
+.rm-root .rm-lane-h span:last-child { color:var(--r-mute); font-size:12px; }
+.rm-root .rm-bar { position:absolute; top:5px; height:18px; border-radius:5px; background:var(--c); border:none; cursor:pointer; padding:0 6px;
+  display:flex; align-items:center; overflow:hidden; z-index:1; box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
+.rm-root .rm-bar span { font-size:10.5px; font-weight:700; color:#fff; white-space:nowrap; text-shadow:0 1px 1px rgba(0,0,0,.25); }
+.rm-root .rm-bar:hover, .rm-root .rm-bar.on { filter:brightness(1.1); box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--c); }
+.rm-root .rm-msrow .rm-track { height:34px; }
+.rm-root .rm-ms-lab { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--r-mute); }
+.rm-root .rm-ms { position:absolute; top:4px; transform:translateX(-6px); display:flex; align-items:flex-start; gap:5px; background:none; border:none; padding:0; cursor:pointer; font:inherit; z-index:1; }
+.rm-root .rm-ms i { width:12px; height:12px; background:var(--c); transform:rotate(45deg); display:block; margin-top:3px; flex:none; box-shadow:0 0 0 2px #fff; }
+.rm-root .rm-ms span { font-size:11px; font-weight:700; color:var(--r-ink); white-space:nowrap; line-height:1.2; text-align:left; background:rgba(255,255,255,.9); padding:0 3px; border-radius:3px; }
+.rm-root .rm-ms em { display:block; font-style:normal; font-weight:500; color:var(--r-mute); }
+.rm-root .rm-ms.on span, .rm-root .rm-ms:hover span { color:var(--c); }
+.rm-root .rm-ms.left { flex-direction:row-reverse; transform:translateX(calc(-100% + 6px)); }
+.rm-root .rm-ms.left span { text-align:right; }
+.rm-root .rm-bar.short { overflow:visible; }
+.rm-root .rm-bar.short span { position:absolute; left:calc(100% + 6px); color:var(--r-ink2); text-shadow:none; }
+.rm-root .rm-detail { border-top:1px solid var(--r-line); background:#FBFCFE; padding:12px 18px; min-height:64px; font-size:13px; }
+.rm-root .rm-detail h4 { margin:2px 0 2px; font-size:15px; }
+.rm-root .rm-detail p { margin:6px 0 0; color:var(--r-ink2); line-height:1.5; max-width:900px; }
+.rm-root .rm-dk { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--r-mute); }
+.rm-root .rm-dd { font-size:12px; color:var(--r-mute); }
+.rm-root .rm-hint { color:var(--r-mute); padding-top:10px; }
+.rm-root .rm-sec-t { margin:20px 0 8px; }
+.rm-root .rm-fromto { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.rm-root .rm-card { background:#fff; border:1px solid var(--r-line); border-top:3px solid var(--c); border-radius:10px; padding:12px 16px; }
+.rm-root .rm-card-h { display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; margin-bottom:8px; }
+.rm-root .rm-ft { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; font-size:12.5px; line-height:1.5; color:var(--r-ink2); }
+.rm-root .rm-ft .rm-k { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--r-mute); margin-bottom:2px; }
+.rm-root .rm-ft > div:last-child { color:var(--r-ink); }
+.rm-root .rm-arrow { align-self:center; color:var(--c); font-size:20px; font-weight:700; }
+.rm-root .rm-note { font-size:12px; color:var(--r-mute); margin:14px 0 0; }
+@media (max-width:900px) { .rm-root .rm-fromto { grid-template-columns:1fr; } .rm-root .rm-row { grid-template-columns:170px minmax(560px,1fr); } }
 </style>
 </head>
 <body>
@@ -894,6 +976,7 @@
     <button class="dash-tab-btn" id="tabBtn-kpi" onclick="switchDashTab('kpi')">KPI Report</button>
     <button class="dash-tab-btn" id="tabBtn-vendor" onclick="switchDashTab('vendor')">Compliance</button>
     <button class="dash-tab-btn" id="tabBtn-eob" onclick="switchDashTab('eob')">EOB (Explanation Of Benefits)</button>
+    <button class="dash-tab-btn" id="tabBtn-roadmap" onclick="switchDashTab('roadmap')">Roadmap</button>
     <button class="dash-tab-btn" id="tabBtn-erd" onclick="switchDashTab('erd')" style="display:none">ERD</button>
     <button class="dash-tab-btn" id="tabBtn-sysmap" onclick="switchDashTab('sysmap')" style="display:none">Systems Map</button>
   </div>
@@ -1786,13 +1869,70 @@
   </div>
   </div><!-- /tabPanel-eob -->
 
+  <div id="tabPanel-roadmap" class="tab-panel">
+  <div class="rm-root" style="max-width:1400px;margin:0 auto">
+    <div class="rm-head">
+      <div>
+        <div class="rm-eyebrow">January 1 – June 30, 2027 · <span id="rmStarts"></span></div>
+        <h2>Roadmap to a self-sufficient CATCH</h2>
+        <p class="rm-sub">Today CATCH depends on several outside providers for billing, client records and research, and its website and phone access are not built around the people it serves. Over six months, four workstreams bring these in-house and connect them to one CATCH-owned client record.</p>
+      </div>
+      <div class="rm-actions"><button class="rm-btn" type="button" onclick="rmPrint()">🖨 Print / Save as PDF</button></div>
+    </div>
+
+    <!-- Illustration: target state -->
+    <div class="rm-ill">
+      <div class="rm-ill-title">Where CATCH will be on June 30, 2027</div>
+      <svg viewBox="0 0 1120 300" role="img" aria-labelledby="rmIllT rmIllD" class="rm-svg">
+        <title id="rmIllT">CATCH-owned operating model</title>
+        <desc id="rmIllD">Four ways in — website, toll-free line with automated menu, field staff interviews and the provider portal — all feed one CATCH client record (CRM), which drives in-house billing, research reporting and the compliance dashboard.</desc>
+        <defs><marker id="rmArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker></defs>
+        <text x="110" y="22" class="rm-svg-k" text-anchor="middle">WAYS IN</text>
+        <text x="560" y="22" class="rm-svg-k" text-anchor="middle">CATCH-OWNED CORE</text>
+        <text x="1000" y="22" class="rm-svg-k" text-anchor="middle">WHAT IT POWERS</text>
+        <g class="rm-node" style="--c:#1F6FB2"><rect x="10" y="38" width="200" height="50" rx="10"/><text x="110" y="60">New website</text><text x="110" y="77" class="s">Request help · resources · donate</text></g>
+        <g class="rm-node" style="--c:#2E8B6F"><rect x="10" y="98" width="200" height="50" rx="10"/><text x="110" y="120">Toll-free line</text><text x="110" y="137" class="s">Automated menu → CATCH reps</text></g>
+        <g class="rm-node" style="--c:#2E8B6F"><rect x="10" y="158" width="200" height="50" rx="10"/><text x="110" y="180">Field staff interviews</text><text x="110" y="197" class="s">Call in or log on the spot</text></g>
+        <g class="rm-node" style="--c:#7A4BB0"><rect x="10" y="218" width="200" height="50" rx="10"/><text x="110" y="240">Provider portal</text><text x="110" y="257" class="s">Compliance check-ups · evidence</text></g>
+        <path d="M212,63 C330,63 330,150 418,150" class="rm-edge" marker-end="url(#rmArr)"/>
+        <path d="M212,123 C330,123 330,150 418,150" class="rm-edge" marker-end="url(#rmArr)"/>
+        <path d="M212,183 C330,183 330,150 418,150" class="rm-edge" marker-end="url(#rmArr)"/>
+        <path d="M212,243 C330,243 330,150 418,150" class="rm-edge" marker-end="url(#rmArr)"/>
+        <g class="rm-core"><rect x="420" y="95" width="280" height="110" rx="14"/><text x="560" y="135">CATCH client record (CRM)</text>
+          <text x="560" y="157" class="s">One record per client, case &amp; provider</text><text x="560" y="177" class="s">Owned and run by CATCH</text></g>
+        <path d="M702,150 C800,150 800,78 888,78" class="rm-edge" marker-end="url(#rmArr)"/>
+        <path d="M702,150 L888,150" class="rm-edge" marker-end="url(#rmArr)"/>
+        <path d="M702,150 C800,150 800,222 888,222" class="rm-edge" marker-end="url(#rmArr)"/>
+        <g class="rm-node" style="--c:#C26A1B"><rect x="890" y="53" width="220" height="50" rx="10"/><text x="1000" y="75">In-house billing</text><text x="1000" y="92" class="s">Claims &amp; EOB tracking</text></g>
+        <g class="rm-node" style="--c:#C26A1B"><rect x="890" y="125" width="220" height="50" rx="10"/><text x="1000" y="147">Research &amp; reporting</text><text x="1000" y="164" class="s">Who calls, needs, outcomes</text></g>
+        <g class="rm-node" style="--c:#4A5866"><rect x="890" y="197" width="220" height="50" rx="10"/><text x="1000" y="219">This dashboard</text><text x="1000" y="236" class="s">Compliance · KPIs · EOB</text></g>
+        <text x="560" y="250" class="rm-svg-note" text-anchor="middle">Outside billing, records and research providers phased out by June 30</text>
+        <line x1="440" y1="262" x2="680" y2="262" stroke="#E4E8ED" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="rm-filter"></div>
+
+    <div class="rm-gwrap">
+      <div class="rm-gantt" id="rmGantt"></div>
+      <div class="rm-detail" id="rmDetail"></div>
+    </div>
+
+    <div class="rm-sec-t">From today to June 30, 2027</div>
+    <div class="rm-fromto" id="rmFromTo"></div>
+
+    <p class="rm-note">Dates are a proposed plan for steering-committee approval at Gate 1. Vendor choices, budget and staffing may move them.</p>
+  </div>
+  </div><!-- /tabPanel-roadmap -->
+
+
 
 
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 <script>
-const BUILD_VERSION = '2026.12.02-eob-freeze';
+const BUILD_VERSION = '2026.12.03-roadmap';
 console.log('CATCH Dashboard build:', BUILD_VERSION);
 
 // ══ CONSTANTS ════════════════════════════════════════════════════════════════
@@ -4453,6 +4593,172 @@ function eobExport(kind) {
     if (p && p.classList.contains('active')) eobLoad();
   };
   eobRender();
+})();
+</script>
+
+
+<script>
+// ══ ROADMAP TAB ══════════════════════════════════════════════════════════════
+// Static, high-level plan (no PHI, no GitHub calls). Edit RM_TASKS / RM_MILESTONES to change it.
+const RM_START = '2027-01-01', RM_END = '2027-06-30';
+const RM_STREAMS = [
+  { id: 'web', name: 'Website', sub: 'Analysis, enhancement & modification', color: '#1F6FB2',
+    from: 'Website managed through outside providers; hard to update; not built around what visitors need to do.',
+    to: 'A CATCH-owned, accessible, bilingual site that staff update themselves, built around “Get help”, “For providers” and “Support CATCH”, feeding requests straight into CATCH’s own records.' },
+  { id: 'phone', name: 'Toll-free help line', sub: 'Automated answering + routing to CATCH staff', color: '#2E8B6F',
+    from: 'No single number; field staff and people needing help rely on scattered contacts.',
+    to: 'One toll-free number with an English/Spanish automated menu that answers common questions, routes everything else to the right CATCH representative, and logs every call.' },
+  { id: 'portal', name: 'Provider technical portal', sub: 'Self-service compliance check-ups', color: '#7A4BB0',
+    from: 'Provider compliance tracked by email, spreadsheets and the internal dashboard.',
+    to: 'A secure portal where each provider logs in, sees its assigned policies and test cases, uploads evidence and tracks its own compliance status.' },
+  { id: 'ops', name: 'In-house operations', sub: 'Billing, client records & research', color: '#C26A1B',
+    from: 'Billing, the client repository and client research handled by multiple outside providers.',
+    to: 'CATCH runs its own client records system (CRM), billing/claims tracking and research reporting, with provider contracts reduced or closed.' },
+  { id: 'pm', name: 'Program & governance', sub: 'Steering, budget, compliance', color: '#4A5866',
+    from: 'Initiatives managed separately.',
+    to: 'One program with a steering committee, budget, gate reviews and signed BAAs for every new vendor.' },
+];
+const RM_TASKS = [
+  // Program & governance
+  { s: 'pm', t: 'Kick-off, steering committee & charter', a: '2027-01-04', b: '2027-01-15', d: 'Name sponsor, program lead and owners per workstream; agree scope, success measures and meeting cadence.' },
+  { s: 'pm', t: 'Budget & vendor approvals', a: '2027-01-18', b: '2027-02-12', d: 'Approve budget for website build, phone platform, portal and CRM; confirm funding sources.' },
+  { s: 'pm', t: 'Vendor security reviews & BAAs', a: '2027-02-01', b: '2027-03-31', d: 'Every new vendor handling client data passes CATCH policy review (POL-01 to POL-18) and signs a BAA before go-live.' },
+  { s: 'pm', t: 'Monthly steering reviews & reporting', a: '2027-02-01', b: '2027-06-30', d: 'Status, risks, budget and decisions reviewed monthly; progress reported on this dashboard.' },
+  // Website
+  { s: 'web', t: 'Website audit & user research', a: '2027-01-04', b: '2027-01-29', d: 'Content inventory, analytics baseline, accessibility (WCAG 2.1 AA), mobile, speed, SEO and security review; interviews with field staff, clients and providers about what they look for.' },
+  { s: 'web', t: 'Move domain & hosting to CATCH accounts', a: '2027-01-11', b: '2027-02-12', d: 'Transfer the domain, DNS, hosting and email from outside providers to CATCH-controlled accounts so CATCH owns its web presence.' },
+  { s: 'web', t: 'Information architecture & design', a: '2027-02-01', b: '2027-02-26', d: 'New site map and audience paths (Get help · For providers · Support CATCH · About), wireframes, plain-language and Spanish content plan.' },
+  { s: 'web', t: 'Build & content', a: '2027-03-01', b: '2027-04-23', d: 'Easy-to-edit site (CMS) with a request-help form, resource directory, events, donations, provider portal link and the toll-free number on every page; forms feed the CATCH CRM.' },
+  { s: 'web', t: 'Accessibility, security & user testing', a: '2027-04-26', b: '2027-05-14', d: 'Test with real users and screen readers; fix issues; security scan before launch.' },
+  { s: 'web', t: 'Launch & staff training', a: '2027-05-17', b: '2027-05-28', d: 'Go live with redirects from old pages and analytics; train staff to update pages themselves.' },
+  { s: 'web', t: 'Measure & improve', a: '2027-06-01', b: '2027-06-30', d: 'Monthly review of visits, form completions and search terms; adjust content.' },
+  // Phone
+  { s: 'phone', t: 'Call needs & requirements', a: '2027-01-04', b: '2027-01-22', d: 'Who calls and why, hours, languages, expected volumes, field-staff interview script, privacy and recording rules.' },
+  { s: 'phone', t: 'Select phone platform & reserve toll-free number', a: '2027-01-18', b: '2027-02-19', d: 'Cloud contact-center platform with auto-attendant, routing, callbacks and reporting; must sign a BAA. Reserve the toll-free number.' },
+  { s: 'phone', t: 'Design automated menu & routing', a: '2027-02-22', b: '2027-03-19', d: 'English/Spanish menu; automated answers for hours, locations, eligibility and request status; routing rules that send other calls to the right CATCH representative; callback and voicemail-to-case.' },
+  { s: 'phone', t: 'Configure & connect to CRM', a: '2027-03-22', b: '2027-04-23', d: 'Build the call flows; caller look-up and automatic case creation in the CRM; recording and retention settings.' },
+  { s: 'phone', t: 'Pilot with field staff & train representatives', a: '2027-04-26', b: '2027-05-21', d: 'Field staff use the line during interviews; representatives trained on queues and scripts; tune the menu from real calls.' },
+  { s: 'phone', t: 'Go-live & publicise number', a: '2027-05-24', b: '2027-06-04', d: 'Number on the website, flyers, field kits and partner sites.' },
+  { s: 'phone', t: 'Tune routing & self-service', a: '2027-06-07', b: '2027-06-30', d: 'Weekly review of call reasons, wait times, abandoned calls and how many calls the automated menu resolves.' },
+  // Portal
+  { s: 'portal', t: 'Portal requirements & provider roles', a: '2027-01-18', b: '2027-02-12', d: 'Based on the dashboard’s Compliance tab: policies, test cases, evidence upload, status and notes, per-provider logins and roles.' },
+  { s: 'portal', t: 'Platform & security design', a: '2027-02-15', b: '2027-03-12', d: 'Sign-in with MFA (POL-18), each provider sees only its own data (POL-15), audit logging (POL-03), hosting with a BAA.' },
+  { s: 'portal', t: 'Build portal (MVP)', a: '2027-03-15', b: '2027-05-07', d: 'Provider login, assigned policies and test cases, self-assessment, evidence upload, CATCH review and sign-off workflow, email reminders.' },
+  { s: 'portal', t: 'Security testing', a: '2027-05-03', b: '2027-05-21', d: 'Penetration test (POL-08) and vulnerability scan (POL-09); fix findings before providers log in.' },
+  { s: 'portal', t: 'Pilot with first provider', a: '2027-05-17', b: '2027-06-04', d: 'One provider completes a full compliance check-up through the portal; adjust from feedback.' },
+  { s: 'portal', t: 'Onboard all providers', a: '2027-06-07', b: '2027-06-30', d: 'Remaining providers onboarded; email/spreadsheet evidence collection retired.' },
+  // Ops
+  { s: 'ops', t: 'Map provider dependencies & exit terms', a: '2027-01-04', b: '2027-01-29', d: 'For billing, client repository and research: what each provider does, cost, who owns the data, contract end dates and data-return terms.' },
+  { s: 'ops', t: 'Choose in-house systems', a: '2027-02-01', b: '2027-03-05', d: 'CRM / client repository (one record per client, fed by website, phone and field staff), billing and claims tracking (building on the EOB tab), survey and research tool.' },
+  { s: 'ops', t: 'Data migration plan & exports', a: '2027-03-08', b: '2027-04-09', d: 'Request full data exports from current providers (POL-16), map fields, clean and test-load.' },
+  { s: 'ops', t: 'Set up CRM & billing; run in parallel', a: '2027-04-12', b: '2027-05-28', d: 'New systems live alongside current providers; reconcile results every week until they match.' },
+  { s: 'ops', t: 'Staff training, procedures & research reporting', a: '2027-05-03', b: '2027-06-11', d: 'Written procedures for intake, billing and follow-up; research dashboards from calls, field interviews and surveys.' },
+  { s: 'ops', t: 'Cutover & reduce provider contracts', a: '2027-06-14', b: '2027-06-30', d: 'Switch to in-house systems; give notice or reduce scope on outside contracts; confirm data returned or destroyed.' },
+];
+const RM_MILESTONES = [
+  { s: 'web', d: '2027-05-28', t: 'New website live' },
+  { s: 'phone', d: '2027-06-01', t: 'Toll-free line live' },
+  { s: 'portal', d: '2027-05-31', t: 'Portal pilot', side: 'left' },
+  { s: 'portal', d: '2027-06-30', t: 'All providers on portal' },
+  { s: 'ops', d: '2027-04-12', t: 'Parallel run starts' },
+  { s: 'ops', d: '2027-06-30', t: 'In-house cutover' },
+];
+const RM_GATES = [
+  { d: '2027-01-29', t: 'Gate 1', n: 'Plan, budget & owners approved' },
+  { d: '2027-03-31', t: 'Gate 2', n: 'Designs, vendors & BAAs in place' },
+  { d: '2027-05-14', t: 'Gate 3', n: 'Go-live readiness' },
+  { d: '2027-06-30', t: 'Gate 4', n: 'CATCH self-sufficient' },
+];
+const RM_PHASES = [
+  { a: '2027-01-01', b: '2027-01-31', t: 'Phase 1 · Assess & plan' },
+  { a: '2027-02-01', b: '2027-04-30', t: 'Phase 2 · Design & build' },
+  { a: '2027-05-01', b: '2027-06-30', t: 'Phase 3 · Launch & transition' },
+];
+
+const rmDay = d => new Date(d + 'T00:00:00').getTime();
+const RM_SPAN = rmDay(RM_END) + 864e5 - rmDay(RM_START);
+const rmPct = d => ((rmDay(d) - rmDay(RM_START)) / RM_SPAN * 100);
+const rmFmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const rmEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let rmSel = null, rmFilter = 'all';
+
+function rmRender() {
+  const root = document.getElementById('rmGantt'); if (!root) return;
+  const streams = RM_STREAMS.filter(s => rmFilter === 'all' || s.id === rmFilter);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((m, i) => ({ m, a: `2027-0${i + 1}-01` }));
+  const grid = months.map(x => `<div class="rm-vl" style="left:${rmPct(x.a)}%"></div>`).join('');
+  const gates = RM_GATES.map(g => `<div class="rm-gl" style="left:calc(${rmPct(g.d)}% + ${100 / 181 / 2}%)"></div>`).join('');
+  const today = new Date(); const tIso = today.toISOString().slice(0, 10);
+  const todayLine = (tIso >= RM_START && tIso <= RM_END) ? `<div class="rm-today" style="left:${rmPct(tIso)}%"><span>Today</span></div>` : '';
+  let html = `<div class="rm-row rm-hdr"><div class="rm-lab"></div><div class="rm-track">
+      ${RM_PHASES.map(p => `<div class="rm-phase" style="left:${rmPct(p.a)}%;width:${rmPct(p.b) - rmPct(p.a) + 100 / 181}%">${p.t}</div>`).join('')}</div></div>
+    <div class="rm-row rm-hdr"><div class="rm-lab"></div><div class="rm-track">
+      ${months.map(x => `<div class="rm-month" style="left:${rmPct(x.a)}%">${x.m} 2027</div>`).join('')}</div></div>
+    <div class="rm-row rm-hdr rm-gates"><div class="rm-lab"><span class="rm-gate-k">Gate reviews</span></div><div class="rm-track">${grid}
+      ${RM_GATES.map(g => `<button type="button" class="rm-gate${rmPct(g.d) > 95 ? ' left' : ''}" style="left:calc(${rmPct(g.d)}% + ${100 / 181 / 2}%)" title="${rmEsc(g.t + ' · ' + rmFmt(g.d) + ': ' + g.n)}" onclick="rmSelect('gate:${g.t}')"><i></i><span>${g.t}</span></button>`).join('')}</div></div>`;
+  streams.forEach(s => {
+    const tasks = RM_TASKS.filter(t => t.s === s.id);
+    const ms = RM_MILESTONES.filter(m => m.s === s.id);
+    html += `<div class="rm-lane" style="--c:${s.color}">
+      <div class="rm-lane-h"><span class="rm-dot"></span><b>${rmEsc(s.name)}</b><span>${rmEsc(s.sub)}</span></div>
+      ${tasks.map(t => {
+        const i = RM_TASKS.indexOf(t), on = rmSel === 't' + i;
+        const L = rmPct(t.a), W = rmPct(t.b) - L + 100 / 181;
+        return `<div class="rm-row"><div class="rm-lab" title="${rmEsc(t.t)}">${rmEsc(t.t)}</div><div class="rm-track">${grid}${gates}${todayLine}
+          <button type="button" class="rm-bar${on ? ' on' : ''}${W < 9.5 ? ' short' : ''}" style="left:${L}%;width:${W}%" onclick="rmSelect('t${i}')"
+            title="${rmEsc(t.t + ' · ' + rmFmt(t.a) + ' – ' + rmFmt(t.b))}"><span>${rmFmt(t.a)} – ${rmFmt(t.b)}</span></button></div></div>`;
+      }).join('')}
+      ${ms.length ? `<div class="rm-row rm-msrow"><div class="rm-lab rm-ms-lab">Milestones</div><div class="rm-track">${grid}${gates}
+        ${ms.map(m => { const i = RM_MILESTONES.indexOf(m); return `<button type="button" class="rm-ms${rmSel === 'm' + i ? ' on' : ''}${(m.side === 'left' || rmPct(m.d) > 88) ? ' left' : ''}" style="left:calc(${rmPct(m.d)}% + ${100 / 181 / 2}%)" onclick="rmSelect('m${i}')" title="${rmEsc(m.t + ' · ' + rmFmt(m.d))}"><i></i><span>${rmEsc(m.t)}<em>${rmFmt(m.d)}</em></span></button>`; }).join('')}</div></div>` : ''}
+    </div>`;
+  });
+  root.innerHTML = html;
+  rmRenderDetail();
+  document.querySelectorAll('.rm-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === rmFilter));
+}
+function rmSelect(id) { rmSel = rmSel === id ? null : id; rmRender(); }
+function rmSetFilter(f) { rmFilter = f; rmSel = null; rmRender(); }
+function rmRenderDetail() {
+  const box = document.getElementById('rmDetail'); if (!box) return;
+  if (!rmSel) { box.innerHTML = '<div class="rm-hint">Click any bar, milestone ◆ or gate to see what it involves.</div>'; return; }
+  let h = '';
+  if (rmSel[0] === 't') {
+    const t = RM_TASKS[+rmSel.slice(1)], s = RM_STREAMS.find(x => x.id === t.s);
+    const days = Math.round((rmDay(t.b) - rmDay(t.a)) / 864e5) + 1;
+    h = `<div class="rm-dk" style="color:${s.color}">${rmEsc(s.name)}</div><h4>${rmEsc(t.t)}</h4>
+      <div class="rm-dd">${rmFmt(t.a)} – ${rmFmt(t.b)}, 2027 · about ${Math.max(1, Math.round(days / 7))} week${days > 7 ? 's' : ''}</div><p>${rmEsc(t.d)}</p>`;
+  } else if (rmSel[0] === 'm') {
+    const m = RM_MILESTONES[+rmSel.slice(1)], s = RM_STREAMS.find(x => x.id === m.s);
+    h = `<div class="rm-dk" style="color:${s.color}">${rmEsc(s.name)} · Milestone</div><h4>◆ ${rmEsc(m.t)}</h4><div class="rm-dd">${rmFmt(m.d)}, 2027</div><p>${rmEsc(s.to)}</p>`;
+  } else {
+    const g = RM_GATES.find(x => 'gate:' + x.t === rmSel);
+    h = `<div class="rm-dk">Gate review</div><h4>${rmEsc(g.t)} · ${rmEsc(g.n)}</h4><div class="rm-dd">${rmFmt(g.d)}, 2027</div><p>The steering committee confirms the work due by this date is done, reviews budget and risks, and approves moving to the next phase.</p>`;
+  }
+  box.innerHTML = h;
+}
+function rmPrint() {
+  const css = [...document.styleSheets].map(s => { try { return [...s.cssRules].map(r => r.cssText).filter(t => t.includes('.rm-')).join('\n'); } catch (_) { return ''; } }).join('\n');
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>CATCH Self-Sufficiency Roadmap 2027</title>
+    <style>@page{size:landscape;margin:10mm} body{margin:0;font-family:system-ui,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact} ${css}
+    .rm-filter,.rm-actions,#rmDetail{display:none!important} .rm-card{break-inside:avoid}</style></head>
+    <body><div class="rm-root">${document.querySelector('.rm-root').innerHTML}</div></body></html>`;
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(f); f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 300);
+}
+(function () {
+  const t = document.getElementById('rmFromTo');
+  if (t) t.innerHTML = RM_STREAMS.filter(s => s.id !== 'pm').map(s => `<div class="rm-card" style="--c:${s.color}">
+      <div class="rm-card-h"><span class="rm-dot"></span>${rmEsc(s.name)}</div>
+      <div class="rm-ft"><div><div class="rm-k">Today</div>${rmEsc(s.from)}</div><div class="rm-arrow">→</div><div><div class="rm-k">By June 30, 2027</div>${rmEsc(s.to)}</div></div>
+    </div>`).join('');
+  const f = document.querySelector('.rm-filter');
+  if (f) f.innerHTML = `<button type="button" data-f="all" onclick="rmSetFilter('all')">All workstreams</button>` +
+    RM_STREAMS.map(s => `<button type="button" data-f="${s.id}" style="--c:${s.color}" onclick="rmSetFilter('${s.id}')"><span class="rm-dot"></span>${rmEsc(s.name)}</button>`).join('');
+  const startIn = Math.ceil((rmDay(RM_START) - Date.now()) / 864e5);
+  const sEl = document.getElementById('rmStarts');
+  if (sEl) sEl.textContent = startIn > 0 ? `Starts in ${startIn} day${startIn > 1 ? 's' : ''}` : (Date.now() <= rmDay(RM_END) + 864e5 ? 'In progress' : 'Complete');
+  rmRender();
 })();
 </script>
 
