@@ -740,8 +740,9 @@
 .eob-root .eob-sync.ok { background:#E8F4EE; color:var(--e-good); border-color:#BFE0CF; }
 .eob-root .eob-sync.err { background:#FDECEC; color:#B42318; border-color:#F5C2C2; cursor:pointer; }
 .eob-root .eob-wrap { background:#fff; border:1px solid var(--e-line); border-radius:10px; overflow:auto; }
+
 .eob-root table.eob-t { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
-.eob-root .eob-t th { position:sticky; top:0; z-index:1; background:#F1F4F8; color:var(--e-ink2); font-size:11px; font-weight:700; text-transform:uppercase;
+.eob-root .eob-t > thead > tr > th { position:sticky; top:0; z-index:5; background:#F1F4F8; color:var(--e-ink2); font-size:11px; font-weight:700; text-transform:uppercase;
   letter-spacing:.04em; text-align:left; padding:9px 10px; border-bottom:1px solid var(--e-line); white-space:nowrap; cursor:pointer; user-select:none; }
 .eob-root .eob-t th.num, .eob-root .eob-t td.num { text-align:right; }
 .eob-root .eob-t th .arr { color:var(--e-mute); font-size:10px; margin-left:3px; }
@@ -785,6 +786,14 @@
 .eob-root .eob-hint { font-size:11.5px; color:var(--e-mute); margin-top:4px; }
 .eob-root .eob-empty { padding:32px; text-align:center; color:var(--e-mute); font-size:13px; }
 @media (max-width:1000px){ .eob-root .eob-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } .eob-root .eob-dgrid { grid-template-columns:1fr; } }
+/* Freeze the header row under the page header + tab bar while the page scrolls (wide screens; narrow ones scroll the table box) */
+@media (min-width:1000px) {
+  .eob-root .eob-wrap { overflow:visible; }
+  .eob-root .eob-t > thead > tr > th { top:calc(var(--hdr-h, 78px) + var(--tabs-h, 59px)); box-shadow:0 1px 0 var(--e-line), 0 3px 6px -4px rgba(15,30,50,.25); }
+  .eob-root .eob-t thead th:first-child { border-top-left-radius:10px; }
+  .eob-root .eob-t thead th:last-child { border-top-right-radius:10px; }
+}
+@media (max-width:999.98px) { .eob-root .eob-wrap { max-height:calc(100vh - var(--hdr-h, 78px) - var(--tabs-h, 59px) - 24px); } }
 </style>
 </head>
 <body>
@@ -1787,7 +1796,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 <script>
-const BUILD_VERSION = '2026.12.02-eob-delete';
+const BUILD_VERSION = '2026.12.02-eob-header';
 console.log('CATCH Dashboard build:', BUILD_VERSION);
 
 // ══ CONSTANTS ════════════════════════════════════════════════════════════════
@@ -4284,7 +4293,6 @@ function eobFillFilters() {
 }
 function eobSortBy(key) { eobSort = { key, dir: eobSort.key === key ? -eobSort.dir : (['member_name', 'payer', 'status'].includes(key) ? 1 : -1) }; eobRender(); }
 function eobSelect(id, on) { on ? eobSelected.add(id) : eobSelected.delete(id); eobRender(); }
-function eobSelectAll(on) { eobFiltered().forEach(c => on ? eobSelected.add(c.id) : eobSelected.delete(c.id)); eobRender(); }
 function eobUpdateDelBtn() {
   const b = document.getElementById('eobDelBtn'); if (!b) return;
   const n = eobSelected.size;
@@ -4331,8 +4339,7 @@ function eobRender() {
   const head = document.getElementById('eobHead'); if (!head) return;
   const shownIds = eobLoaded ? eobFiltered().map(c => c.id) : [];
   eobSelected = new Set([...eobSelected].filter(id => shownIds.includes(id)));   // drop selections no longer shown
-  const allOn = shownIds.length > 0 && shownIds.every(id => eobSelected.has(id));
-  head.innerHTML = EOB_COLS.map((c, i) => `<th class="${c.num ? 'num' : ''}" ${c.nosort ? '' : `onclick="eobSortBy('${c.key}')"`}>${i === 0 ? `<input type="checkbox" class="eob-cb" ${allOn ? 'checked' : ''} ${shownIds.length ? '' : 'disabled'} onclick="event.stopPropagation()" onchange="eobSelectAll(this.checked)" aria-label="Select all shown claims"> ` : ''}${c.label}${eobSort.key === c.key ? `<span class="arr">${eobSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('');
+  head.innerHTML = EOB_COLS.map((c, i) => `<th class="${c.num ? 'num' : ''}" ${c.nosort ? '' : `onclick="eobSortBy('${c.key}')"`}>${c.label}${eobSort.key === c.key ? `<span class="arr">${eobSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('');
   const body = document.getElementById('eobBody'), foot = document.getElementById('eobFoot');
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (!eobLoaded) {
